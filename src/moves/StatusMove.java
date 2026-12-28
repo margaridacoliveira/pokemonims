@@ -1,14 +1,11 @@
 package moves;
 
-// this class represents moves that apply status effects to the target
-// it extends Move because it shares the common movement attributes and methods
-public class status extends Move {
+// represents a move that applies a status effect to the target
+public class StatusMove extends Move {
 
-    // status effect applied by this move
-    private StatusEffect effect;
+    private final StatusEffect effect;
 
-    // constructor defines the name, maximum pp and status effect
-    public status(String name, int maxPP, StatusEffect effect) {
+    public StatusMove(String name, int maxPP, StatusEffect effect) {
         super(name, maxPP);
 
         if (effect == null) {
@@ -18,21 +15,16 @@ public class status extends Move {
         this.effect = effect;
     }
 
-    // getter to access the status effect
     public StatusEffect getEffect() {
         return effect;
     }
 
-    // applies the status effect to the target
     @Override
     public String apply(Creature user, Creature target) {
-
-        // check if the move has pp available
         if (!usePP()) {
             return getName() + " has no PP left!";
         }
 
-        // apply the status effect to the target
         target.addStatus(effect);
 
         return user.getName() + " used " + getName()
